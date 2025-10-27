@@ -1,0 +1,58 @@
+
+/* styles.css - Kalp animasyonlu arka plan ve temel stil */
+*{box-sizing:border-box;font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;margin:0;padding:0}
+body,html{height:100%}
+.page{min-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden;background:linear-gradient(135deg,#ffccd5 0%,#ff6b8a 50%,#ff2d55 100%);color:#fff;padding:20px}
+.hero{padding:30px 20px;text-align:center}
+.hero h1{font-size:2.4rem;letter-spacing:1px;margin-bottom:8px;text-shadow:0 3px 10px rgba(0,0,0,0.2)}
+.subtitle{opacity:0.95;margin-bottom:12px}
+.content{display:flex;gap:20px;align-items:flex-start;max-width:1100px;margin:0 auto}
+.left{flex:1}
+.right{width:320px}
+.section-card{background:rgba(255,255,255,0.06);padding:16px;border-radius:12px;margin-bottom:16px;backdrop-filter: blur(6px)}
+.lines li{margin:8px 0;padding-left:6px}
+.acrostic p{margin:8px 0;font-size:1rem}
+.poem{font-style:italic}
+.photo-card img{width:100%;height:auto;border-radius:10px;display:block}
+
+/* Footer & letter */
+.letter-section{max-width:900px;margin:30px auto}
+.letter-card{background:rgba(0,0,0,0.12);padding:20px;border-radius:12px}
+.footer{margin-top:20px;text-align:center;opacity:0.95}
+
+/* Hearts animation */
+.hearts{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:0}
+.heart{position:absolute;width:30px;height:30px;background:transparent;transform:translateY(110vh) rotate(0deg);opacity:0.9}
+.heart:before,.heart:after{content:'';position:absolute;width:20px;height:32px;background:#fff;border-radius:20px 20px 0 0;top:0;left:5px;transform-origin:0 100%}
+.heart:after{left:0;transform:rotate(-45deg)}
+.heart:before{transform:rotate(45deg);left:10px}
+
+/* different sizes and positions */
+.h1{left:10%;animation:floatUp 12s linear infinite;opacity:0.9}
+.h2{left:30%;animation:floatUp 14s linear infinite;animation-delay:2s;opacity:0.85;width:40px;height:40px}
+.h3{left:55%;animation:floatUp 10s linear infinite;animation-delay:1s;opacity:0.8;width:25px;height:25px}
+.h4{left:80%;animation:floatUp 16s linear infinite;animation-delay:3s;opacity:0.85;width:50px;height:50px}
+
+/* color the hearts with gradient using pseudo backgrounds */
+.h1:before,.h1:after,.h2:before,.h2:after,.h3:before,.h3:after,.h4:before,.h4:after{
+  background:linear-gradient(180deg,#fff 0%,#ffd1dc 100%);
+  opacity:0.95;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.18));
+}
+
+/* animation keyframes */
+@keyframes floatUp{
+  0%{transform:translateY(110vh) rotate(0deg);opacity:0.0}
+  10%{opacity:0.9}
+  50%{transform:translateY(40vh) rotate(180deg);opacity:0.95}
+  100%{transform:translateY(-20vh) rotate(360deg);opacity:0}
+}
+
+/* make sure content is above hearts */
+.page>*{position:relative;z-index:1}
+
+/* Responsive */
+@media(max-width:800px){
+  .content{flex-direction:column;padding:0 10px}
+  .right{width:100%}
+}
